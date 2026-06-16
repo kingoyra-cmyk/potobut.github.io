@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* Typography and Base Styles */
+body {
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    background-color: #f8fafc;
+}
+
+h1, h2, h3, .font-fun {
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Sticker Workspace and Handles */
+.sticker-workspace {
+    position: relative;
+    overflow: hidden;
+}
+
+.sticker-wrapper {
+    touch-action: none;
+    border: 2px dashed transparent;
+    border-radius: 4px;
+    padding: 2px;
+    cursor: move;
+}
+
+/* Show borders and handles only when selected */
+.sticker-wrapper.selected {
+    border-color: #8b5cf6; /* violet-500 */
+}
+
+.sticker-wrapper .sticker-btn {
+    display: none;
+}
+
+.sticker-wrapper.selected .sticker-btn {
+    display: flex;
+}
+
+/* Custom Film Grain Overlay */
+.grainy-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    pointer-events: none;
+    animation: grainNoise 0.8s steps(4) infinite;
+}
+
+@keyframes grainNoise {
+    0%, 100% { transform:translate(0, 0); }
+    10% { transform:translate(-1%, -1%); }
+    20% { transform:translate(-2%, 1%); }
+    30% { transform:translate(1%, -2%); }
+    40% { transform:translate(-1%, 3%); }
+    50% { transform:translate(-2%, 1%); }
+    60% { transform:translate(1%, 2%); }
+    70% { transform:translate(3%, -2%); }
+    80% { transform:translate(-1%, 1%); }
+    90% { transform:translate(2%, -1%); }
+}
+
+/* Cyberpunk Neon Filter Colors (SVG Filter style or CSS blend-modes) */
+.cyberpunk-overlay {
+    background: linear-gradient(45deg, rgba(255, 0, 128, 0.25), rgba(0, 255, 255, 0.25));
+    mix-blend-mode: color-burn;
+    pointer-events: none;
+}
+
+/* Vintage Warm Retro Overlay */
+.retro-overlay {
+    background: rgba(245, 158, 11, 0.1);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+/* Flash Effect */
+.flash-effect {
+    opacity: 0;
+    transition: opacity 0.05s ease-out;
+}
+
+.flash-effect.flash-active {
+    opacity: 1;
+    background-color: white;
+    transition: none;
+}
+
+/* Countdown Animations */
+@keyframes countScale {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    10% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    15% {
+        transform: scale(1.0);
+        opacity: 1;
+    }
+    80% {
+        transform: scale(1.0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.countdown-number {
+    animation: countScale 1s ease-in-out forwards;
+}
+
+/* Aspect Ratio Camera Boxes */
+.ratio-4-3 {
+    aspect-ratio: 4 / 3;
+    max-height: 550px;
+}
+
+.ratio-1-1 {
+    aspect-ratio: 1 / 1;
+    max-height: 500px;
+}
+
+.ratio-4-cut {
+    aspect-ratio: 2 / 3;
+    width: 320px;
+    max-height: 550px;
+}
+
+/* Korean Photobooth Pastel Frame Styles (Custom selections) */
+.frame-bg-white { background-color: #ffffff; color: #000000; }
+.frame-bg-pink { background-color: #fdf2f8; background-image: linear-gradient(135deg, #fbcfe8, #fdf2f8); color: #db2777; }
+.frame-bg-purple { background-color: #faf5ff; background-image: linear-gradient(135deg, #e9d5ff, #faf5ff); color: #9333ea; }
+.frame-bg-blue { background-color: #f0f9ff; background-image: linear-gradient(135deg, #bae6fd, #f0f9ff); color: #0284c7; }
+.frame-bg-yellow { background-color: #fefce8; background-image: linear-gradient(135deg, #fef08a, #fefce8); color: #ca8a04; }
+.frame-bg-black { background-color: #1e293b; color: #ffffff; }
+
+/* Grid Pattern Border */
+.frame-bg-grid {
+    background-color: #f8fafc;
+    background-image: 
+        radial-gradient(circle, #cbd5e1 1px, transparent 1px),
+        radial-gradient(circle, #cbd5e1 1px, #f8fafc 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    color: #475569;
+}
+
+/* Hearts Pattern Border */
+.frame-bg-hearts {
+    background-color: #fff1f2;
+    background-image: radial-gradient(#fecdd3 20%, transparent 20%),
+                      radial-gradient(#fecdd3 20%, transparent 20%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    color: #e11d48;
+}
+
+.frame-bg-love-red {
+    background-color: #9f1239;
+    color: #ffe4e6;
+}
+
+.frame-bg-sakura {
+    background-color: #fda4af;
+    background-image: linear-gradient(135deg, #fda4af, #fecdd3);
+    color: #9f1239;
+}
+
+.frame-bg-love-stripes {
+    background-color: #ffe4e6;
+    background-image: repeating-linear-gradient(45deg, #ffe4e6, #ffe4e6 10px, #ffffff 10px, #ffffff 20px);
+    color: #e11d48;
+}
+
+/* Glassmorphism panel styles */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark-glass-panel {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}

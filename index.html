@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightBooth - Aesthetic Korean Photobooth</title>
+    <!-- Global Error Overlay for Debugging -->
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            const errorDiv = document.createElement('div');
+            errorDiv.style.position = 'fixed';
+            errorDiv.style.top = '0';
+            errorDiv.style.left = '0';
+            errorDiv.style.width = '100%';
+            errorDiv.style.background = '#f43f5e';
+            errorDiv.style.color = '#ffffff';
+            errorDiv.style.padding = '15px';
+            errorDiv.style.zIndex = '99999';
+            errorDiv.style.fontFamily = 'monospace';
+            errorDiv.style.fontSize = '12px';
+            errorDiv.style.whiteSpace = 'pre-wrap';
+            errorDiv.innerHTML = '<strong>Page Error:</strong> ' + message + '<br>at ' + source + ':' + lineno + ':' + colno;
+            document.body.appendChild(errorDiv);
+            return false;
+        };
+        window.onunhandledrejection = function(event) {
+            const errorDiv = document.createElement('div');
+            errorDiv.style.position = 'fixed';
+            errorDiv.style.top = '0';
+            errorDiv.style.left = '0';
+            errorDiv.style.width = '100%';
+            errorDiv.style.background = '#f43f5e';
+            errorDiv.style.color = '#ffffff';
+            errorDiv.style.padding = '15px';
+            errorDiv.style.zIndex = '99999';
+            errorDiv.style.fontFamily = 'monospace';
+            errorDiv.style.fontSize = '12px';
+            errorDiv.style.whiteSpace = 'pre-wrap';
+            errorDiv.innerHTML = '<strong>Unhandled Rejection:</strong> ' + event.reason;
+            document.body.appendChild(errorDiv);
+        };
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            pink: '#ffd1dc',
+                            purple: '#e8d7ff',
+                            blue: '#d4efff',
+                            yellow: '#fff4cc',
+                            green: '#e2fcd4',
+                        },
+                        candy: {
+                            rose: '#f43f5e',
+                            violet: '#8b5cf6',
+                            sky: '#0ea5e9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-tr from-rose-50 via-purple-50 to-blue-50 min-h-screen text-slate-700 flex flex-col justify-between antialiased">
+
+    <!-- Header / Branding -->
+    <header class="w-full py-4 px-6 flex justify-between items-center glass-panel border-b border-slate-200/50 sticky top-0 z-40">
+        <div class="flex items-center gap-2 cursor-pointer" id="btn-header-home">
+            <span class="text-3xl">✨</span>
+            <span class="text-2xl font-fun font-bold bg-gradient-to-r from-rose-500 via-purple-500 to-sky-500 bg-clip-text text-transparent">NightBooth</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- Hidden Admin Entrance -->
+            <button id="btn-admin-gear" class="text-slate-400 hover:text-purple-500 transition-colors p-2 rounded-full hover:bg-slate-100/50 focus:outline-none" title="Admin Settings">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Screens Container -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8">
+
+        <!-- SCREEN 1: WELCOME / CONFIGURATION -->
+        <section id="screen-welcome" class="w-full max-w-4xl bg-white/70 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-white/50 text-center flex flex-col items-center gap-8 animate-fade-in">
+            <div class="space-y-3">
+                <span class="px-4 py-1.5 bg-rose-100 text-rose-600 rounded-full text-xs font-semibold tracking-wider uppercase">Local Korean Style Photobooth</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 tracking-tight">
+                    Capture Your Best Moments in <span class="bg-gradient-to-r from-rose-500 to-violet-500 bg-clip-text text-transparent">Aura Style</span>
+                </h1>
+                <p class="text-slate-500 text-sm md:text-base max-w-md mx-auto">
+                    Choose an aspect ratio, take beautiful snapshots, apply filters, customize with borders and stickers, and save them locally!
+                </p>
+            </div>
+
+            <!-- Aspect Ratio Selector -->
+            <div class="w-full">
+                <h3 class="text-lg font-bold text-slate-700 mb-4 flex items-center justify-center gap-2">
+                    <i data-lucide="aspect-ratio" class="w-5 h-5 text-rose-500"></i> Select Your Frame Style
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+                    <!-- Option 1: 4-Cut Strip -->
+                    <label class="cursor-pointer group">
+                        <input type="radio" name="ratio-option" value="4-cut" checked class="peer sr-only">
+                        <div class="h-full border-2 border-slate-200 peer-checked:border-violet-500 peer-checked:bg-violet-50/30 rounded-2xl p-5 flex flex-col items-center gap-3 transition-all group-hover:shadow-md relative bg-white">
+                            <!-- Visual Representation -->
+                            <div class="w-14 h-24 border-2 border-slate-300 rounded bg-slate-50 flex flex-col p-1 gap-1 group-hover:border-violet-400 transition-colors">
+                                <div class="w-full h-4 bg-slate-200 rounded-xs"></div>
+                                <div class="w-full h-4 bg-slate-200 rounded-xs"></div>
+                                <div class="w-full h-4 bg-slate-200 rounded-xs"></div>
+                                <div class="w-full h-4 bg-slate-200 rounded-xs"></div>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-800 text-base">4-Cut Vertical Strip</span>
+                                <span class="text-xs text-slate-400">4 shots taken sequentially</span>
+                            </div>
+                            <span class="absolute top-2 right-2 w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center peer-checked:bg-violet-500 peer-checked:border-violet-500 after:content-[''] after:w-1.5 after:h-1.5 after:bg-white after:rounded-full after:hidden peer-checked:after:block"></span>
+                        </div>
+                    </label>
+
+                    <!-- Option 2: 1:1 Square -->
+                    <label class="cursor-pointer group">
+                        <input type="radio" name="ratio-option" value="1:1" class="peer sr-only">
+                        <div class="h-full border-2 border-slate-200 peer-checked:border-violet-500 peer-checked:bg-violet-50/30 rounded-2xl p-5 flex flex-col items-center gap-3 transition-all group-hover:shadow-md relative bg-white">
+                            <!-- Visual Representation -->
+                            <div class="w-20 h-20 border-2 border-slate-300 rounded bg-slate-50 flex items-center justify-center p-1.5 group-hover:border-violet-400 transition-colors">
+                                <div class="w-full h-full bg-slate-200 rounded"></div>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-800 text-base">1:1 Square Cut</span>
+                                <span class="text-xs text-slate-400">Classic instagram square style</span>
+                            </div>
+                            <span class="absolute top-2 right-2 w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center peer-checked:bg-violet-500 peer-checked:border-violet-500 after:content-[''] after:w-1.5 after:h-1.5 after:bg-white after:rounded-full after:hidden peer-checked:after:block"></span>
+                        </div>
+                    </label>
+
+                    <!-- Option 3: 4:3 Standard -->
+                    <label class="cursor-pointer group">
+                        <input type="radio" name="ratio-option" value="4:3" class="peer sr-only">
+                        <div class="h-full border-2 border-slate-200 peer-checked:border-violet-500 peer-checked:bg-violet-50/30 rounded-2xl p-5 flex flex-col items-center gap-3 transition-all group-hover:shadow-md relative bg-white">
+                            <!-- Visual Representation -->
+                            <div class="w-24 h-18 border-2 border-slate-300 rounded bg-slate-50 flex items-center justify-center p-1.5 group-hover:border-violet-400 transition-colors">
+                                <div class="w-full h-full bg-slate-200 rounded"></div>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-800 text-base">4:3 Standard Portrait</span>
+                                <span class="text-xs text-slate-400">Traditional photobooth frame</span>
+                            </div>
+                            <span class="absolute top-2 right-2 w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center peer-checked:bg-violet-500 peer-checked:border-violet-500 after:content-[''] after:w-1.5 after:h-1.5 after:bg-white after:rounded-full after:hidden peer-checked:after:block"></span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Start Button -->
+            <button id="btn-start-booth" class="px-8 py-4 bg-gradient-to-r from-rose-500 to-violet-600 hover:from-rose-600 hover:to-violet-700 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2">
+                <i data-lucide="camera" class="w-6 h-6"></i> Enter the Booth
+            </button>
+        </section>
+
+        <!-- SCREEN 2: LIVE CAMERA CAPTURE -->
+        <section id="screen-capture" class="w-full max-w-5xl bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 hidden grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
+            
+            <!-- Left Side: Live Feed & Video Container (Col Span 8) -->
+            <div class="lg:col-span-8 flex flex-col items-center justify-center gap-4">
+                
+                <!-- Video Container with Frame Overlay -->
+                <div class="relative w-full flex justify-center items-center bg-slate-900 rounded-2xl overflow-hidden shadow-inner border border-slate-800" id="video-frame-outer">
+                    <!-- Live Video Feed -->
+                    <video id="webcam-video" autoplay playsinline muted class="w-full h-full object-cover transform -scale-x-100"></video>
+                    
+                    <!-- Filters Overlay (Live Visual Preview) -->
+                    <div id="live-filter-overlay" class="absolute inset-0 pointer-events-none"></div>
+                    
+                    <!-- Fullscreen Flash Overlay -->
+                    <div id="camera-flash" class="absolute inset-0 flash-effect z-10"></div>
+                    
+                    <!-- Giant Countdown Number Overlay -->
+                    <div id="countdown-overlay" class="absolute inset-0 flex items-center justify-center bg-black/20 hidden z-20">
+                        <span id="countdown-text" class="text-8xl md:text-9xl font-fun font-bold text-white filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">3</span>
+                    </div>
+
+                    <!-- Strip Captures Visual Indicators (Overlay on bottom/side) -->
+                    <div id="strip-progress-bar" class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/10 hidden items-center justify-between z-10 text-white text-xs">
+                        <span class="font-bold flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span> Sequential Capture Mode</span>
+                        <div class="flex items-center gap-2">
+                            <span id="strip-progress-dot-1" class="w-4 h-4 rounded-full border-2 border-white/50 bg-transparent flex items-center justify-center font-bold text-[9px]">1</span>
+                            <span id="strip-progress-dot-2" class="w-4 h-4 rounded-full border-2 border-white/50 bg-transparent flex items-center justify-center font-bold text-[9px]">2</span>
+                            <span id="strip-progress-dot-3" class="w-4 h-4 rounded-full border-2 border-white/50 bg-transparent flex items-center justify-center font-bold text-[9px]">3</span>
+                            <span id="strip-progress-dot-4" class="w-4 h-4 rounded-full border-2 border-white/50 bg-transparent flex items-center justify-center font-bold text-[9px]">4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Camera Controls -->
+                <div class="w-full flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
+                    <div class="flex items-center gap-2 text-sm text-slate-500 w-full sm:w-auto">
+                        <i data-lucide="video" class="w-4 h-4 text-purple-500"></i>
+                        <select id="select-camera" class="bg-white border border-slate-200 rounded-lg py-1 px-3 text-slate-700 focus:outline-none focus:border-purple-500 w-full sm:w-auto max-w-[200px]">
+                            <option value="">Default Camera</option>
+                        </select>
+                    </div>
+                    <button id="btn-back-to-welcome" class="text-sm font-semibold text-slate-400 hover:text-slate-600 transition-colors flex items-center gap-1">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Switch Layout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Filters and Capture Controls (Col Span 4) -->
+            <div class="lg:col-span-4 flex flex-col justify-between gap-6">
+                <!-- Live Settings Box -->
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-rose-500"></i> Live Color Filters
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-3">Filters applied live to camera feed</p>
+                        
+                        <div class="grid grid-cols-3 gap-2" id="live-filter-list">
+                            <!-- Filter Buttons -->
+                            <button data-filter="normal" class="filter-btn active border-2 border-violet-500 bg-violet-50 text-slate-700 py-2 rounded-xl text-xs font-bold transition-all">
+                                Normal
+                            </button>
+                            <button data-filter="bw" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Mono
+                            </button>
+                            <button data-filter="sepia" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Sepia
+                            </button>
+                            <button data-filter="retro" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Vintage
+                            </button>
+                            <button data-filter="cyberpunk" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Cyberpunk
+                            </button>
+                            <button data-filter="grain" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Grainy
+                            </button>
+                            <button data-filter="sunset" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Sunset
+                            </button>
+                            <button data-filter="cool" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Cold Blue
+                            </button>
+                            <button data-filter="vaporwave" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all">
+                                Vaporwave
+                            </button>
+                            <button data-filter="manga" class="filter-btn border border-slate-200 hover:border-slate-300 bg-white text-slate-700 py-2 rounded-xl text-xs font-semibold transition-all col-span-3">
+                                Manga Sketch
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Guidelines -->
+                    <div class="bg-indigo-50/50 rounded-2xl p-4 border border-indigo-100/30 text-xs space-y-2">
+                        <span class="font-bold text-indigo-800 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i> Capture Guidelines</span>
+                        <ul class="list-disc list-inside text-indigo-700 space-y-1">
+                            <li>Make sure you have bright lighting.</li>
+                            <li>For 4-Cut mode, prepare 4 different poses!</li>
+                            <li>Stickers and adjustments are applied in the next step.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Big Capture Action Button -->
+                <button id="btn-trigger-capture" class="w-full py-5 bg-gradient-to-r from-rose-500 to-violet-600 hover:from-rose-600 hover:to-violet-700 text-white font-extrabold text-xl rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3">
+                    <i data-lucide="aperture" class="w-7 h-7 animate-spin-slow"></i>
+                    <span>Take Photo!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: POST-CAPTURE EDITING SUITE -->
+        <section id="screen-editor" class="w-full max-w-6xl bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 hidden grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
+            
+            <!-- Left Panel: Frame/Background Border Editor (Col Span 3) -->
+            <div class="lg:col-span-3 space-y-6 flex flex-col justify-between">
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="palette" class="w-4 h-4 text-pink-500"></i> Frame Background
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-3">Choose a cute border background</p>
+                        
+                        <div class="grid grid-cols-2 gap-2" id="frame-background-list">
+                            <!-- Solid and Gradients -->
+                            <button data-bg="frame-bg-white" class="frame-bg-btn active border-2 border-violet-500 bg-white text-slate-800 p-3 rounded-xl text-xs font-bold text-center shadow-xs">
+                                White
+                            </button>
+                            <button data-bg="frame-bg-pink" class="frame-bg-btn border border-slate-200 bg-pink-100 text-pink-600 p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Pink Pastel
+                            </button>
+                            <button data-bg="frame-bg-purple" class="frame-bg-btn border border-slate-200 bg-purple-100 text-purple-600 p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Purple Pastel
+                            </button>
+                            <button data-bg="frame-bg-blue" class="frame-bg-btn border border-slate-200 bg-blue-100 text-blue-600 p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Blue Pastel
+                            </button>
+                            <button data-bg="frame-bg-yellow" class="frame-bg-btn border border-slate-200 bg-yellow-100 text-yellow-600 p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Yellow Pastel
+                            </button>
+                            <button data-bg="frame-bg-black" class="frame-bg-btn border border-slate-200 bg-slate-800 text-white p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Dark slate
+                            </button>
+                            <button data-bg="frame-bg-grid" class="frame-bg-btn border border-slate-200 bg-slate-50 text-slate-700 p-3 rounded-xl text-xs font-semibold text-center shadow-xs border-dashed">
+                                Grid Pattern
+                            </button>
+                            <button data-bg="frame-bg-hearts" class="frame-bg-btn border border-slate-200 bg-rose-50 text-rose-500 p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Love Hearts
+                            </button>
+                            <button data-bg="frame-bg-love-red" class="frame-bg-btn border border-slate-200 bg-rose-900 text-rose-200 p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Valentine Red
+                            </button>
+                            <button data-bg="frame-bg-sakura" class="frame-bg-btn border border-slate-200 bg-rose-400 text-white p-3 rounded-xl text-xs font-semibold text-center shadow-xs">
+                                Sakura Fest
+                            </button>
+                            <button data-bg="frame-bg-love-stripes" class="frame-bg-btn border border-slate-200 text-rose-600 p-3 rounded-xl text-xs font-semibold text-center shadow-xs" style="background: repeating-linear-gradient(45deg, #ffe4e6, #ffe4e6 6px, #ffffff 6px, #ffffff 12px);">
+                                Love Stripes
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Unified Layout Selection Area -->
+                    <div id="rearrange-section" class="space-y-3 hidden border-t border-slate-200/50 pt-4">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-purple-500"></i> Photo Layout
+                        </h3>
+                        <p class="text-xs text-slate-400">Choose how photos are formatted</p>
+                        
+                        <!-- 4-Cut Layouts Grid -->
+                        <div class="grid grid-cols-2 gap-2" id="layout-choices-4cut">
+                            <button id="btn-layout-strip" class="layout-style-btn active border-2 border-violet-500 bg-violet-50 text-slate-700 py-2 rounded-xl text-[10px] font-bold transition-all">
+                                4x1 Vertical
+                            </button>
+                            <button id="btn-layout-horiz" class="layout-style-btn border border-slate-200 bg-white text-slate-700 py-2 rounded-xl text-[10px] font-semibold transition-all">
+                                1x4 Horiz
+                            </button>
+                            <button id="btn-layout-grid" class="layout-style-btn border border-slate-200 bg-white text-slate-700 py-2 rounded-xl text-[10px] font-semibold transition-all">
+                                2x2 Grid
+                            </button>
+                            <button id="btn-layout-collage" class="layout-style-btn border border-slate-200 bg-white text-slate-700 py-2 rounded-xl text-[10px] font-semibold transition-all">
+                                Scrapbook
+                            </button>
+                        </div>
+
+                        <!-- Single Photo Layouts Grid -->
+                        <div class="grid grid-cols-1 gap-2 hidden" id="layout-choices-single">
+                            <button id="btn-layout-classic" class="layout-style-btn-single active border-2 border-violet-500 bg-violet-50 text-slate-700 py-2 rounded-xl text-[10px] font-bold transition-all">
+                                Classic Border
+                            </button>
+                            <button id="btn-layout-polaroid" class="layout-style-btn-single border border-slate-200 bg-white text-slate-700 py-2 rounded-xl text-[10px] font-semibold transition-all">
+                                Instax Polaroid
+                            </button>
+                            <button id="btn-layout-film" class="layout-style-btn-single border border-slate-200 bg-white text-slate-700 py-2 rounded-xl text-[10px] font-semibold transition-all">
+                                Vintage Filmstrip
+                            </button>
+                        </div>
+                        
+                        <!-- Mini Photo Reorder Control -->
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/50 space-y-2" id="reorder-container-box">
+                            <span class="text-xs font-semibold text-slate-500 block">Reorder Sequence:</span>
+                            <div class="flex items-center justify-between gap-1.5" id="strip-reorder-container">
+                                <button id="btn-shuffle-photos" class="w-full text-xs py-1.5 px-3 bg-white border border-slate-200 hover:border-slate-300 rounded-lg font-medium text-slate-600 flex items-center justify-center gap-1 transition-all">
+                                    <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <button id="btn-cancel-edit" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 border border-slate-200/50">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Retake / Discard
+                </button>
+            </div>
+
+            <!-- Middle Panel: Interactive Decor Canvas Workspace (Col Span 6) -->
+            <div class="lg:col-span-6 flex flex-col items-center justify-center bg-slate-900/5 rounded-2xl p-4 border border-slate-200/30 min-h-[450px] relative overflow-hidden">
+                <span class="absolute top-2 left-2 text-xs font-semibold text-slate-400 select-none bg-white/50 px-2 py-1 rounded-md">Canvas Editor Workspace</span>
+                
+                <!-- Sticker Canvas Wrapper -->
+                <div id="sticker-workspace-outer" class="relative shadow-xl transition-all duration-300">
+                    <!-- The Interactive DOM stickers go here, overlaid on top of the rendered image -->
+                    <div id="sticker-canvas-container" class="sticker-workspace relative inline-block mx-auto bg-white rounded-md overflow-hidden">
+                        <!-- Rendered Image Frame -->
+                        <img id="editing-preview-image" src="" alt="Captured Image" class="block max-w-full max-h-[65vh] rounded-sm pointer-events-none select-none mx-auto">
+                        
+                        <!-- CSS overlay layers for effects inside the editor wrapper -->
+                        <div id="editor-filter-overlay" class="absolute inset-0 pointer-events-none rounded-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Adjustments & Stickers (Col Span 3) -->
+            <div class="lg:col-span-3 flex flex-col justify-between gap-6">
+                <div class="space-y-6">
+                    
+                    <!-- Sliders Adjustments -->
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="sliders" class="w-4 h-4 text-violet-500"></i> Post Adjustments
+                        </h3>
+                        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
+                            <!-- Brightness -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                                    <span>Brightness</span>
+                                    <span id="label-brightness">100%</span>
+                                </div>
+                                <input id="slider-brightness" type="range" min="50" max="150" value="100" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-violet-500">
+                            </div>
+                            <!-- Contrast -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                                    <span>Contrast</span>
+                                    <span id="label-contrast">100%</span>
+                                </div>
+                                <input id="slider-contrast" type="range" min="50" max="150" value="100" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-violet-500">
+                            </div>
+                            <!-- Saturation -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                                    <span>Saturation</span>
+                                    <span id="label-saturation">100%</span>
+                                </div>
+                                <input id="slider-saturation" type="range" min="50" max="150" value="100" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-violet-500">
+                            </div>
+                            <!-- Blur -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                                    <span>Blur</span>
+                                    <span id="label-blur">0px</span>
+                                </div>
+                                <input id="slider-blur" type="range" min="0" max="10" value="0" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-violet-500">
+                            </div>
+                            <!-- Vignette -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                                    <span>Vignette</span>
+                                    <span id="label-vignette">0%</span>
+                                </div>
+                                <input id="slider-vignette" type="range" min="0" max="100" value="0" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-violet-500">
+                            </div>
+                            <!-- Warmth (Hue Shift) -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                                    <span>Warmth (Hue Shift)</span>
+                                    <span id="label-warmth">0°</span>
+                                </div>
+                                <input id="slider-warmth" type="range" min="-90" max="90" value="0" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-violet-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emojis & Stickers Selector -->
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="sticker" class="w-4 h-4 text-amber-500"></i> Add Cute Stickers
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-2.5">Click a sticker to add. Drag, rotate, & resize on canvas.</p>
+                        
+                        <div class="grid grid-cols-5 gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/50 max-h-[170px] overflow-y-auto" id="sticker-emoji-list">
+                            <!-- Stickers will be added programmatically but we can write a quick list here -->
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">✨</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">❤️</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🐯</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🎀</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🕶️</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">👑</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🌸</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🥳</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">⭐️</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🎈</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🐱</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🍿</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🍕</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🍦</button>
+                            <button class="emoji-btn text-2xl hover:scale-125 transition-transform p-1 duration-75">🍀</button>
+                        </div>
+                    </div>
+
+                    <!-- Add Custom Text Sticker Tool -->
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="type" class="w-4 h-4 text-emerald-500"></i> Add Custom Text
+                        </h3>
+                        <div class="space-y-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/50">
+                            <input id="input-sticker-text" type="text" placeholder="Type message..." class="w-full text-xs px-2.5 py-2 rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-violet-500 font-medium">
+                            <div class="flex gap-1.5">
+                                <!-- Font Selection -->
+                                <select id="select-text-font" class="flex-grow text-[10px] bg-white border border-slate-200 rounded-lg p-1.5 focus:outline-none focus:border-violet-500 font-semibold">
+                                    <option value="Fredoka">Fredoka Cute</option>
+                                    <option value="Outfit">Outfit Modern</option>
+                                    <option value="Courier New">Retro Type</option>
+                                    <option value="Georgia">Elegant Serif</option>
+                                    <option value="Times New Roman">Classic</option>
+                                </select>
+                                <!-- Color Selection -->
+                                <input id="input-text-color" type="color" value="#8b5cf6" class="w-8 h-8 rounded-lg border border-slate-200 cursor-pointer p-0 bg-transparent flex-shrink-0">
+                                <!-- Add Button -->
+                                <button id="btn-add-text-sticker" class="py-1.5 px-3 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-xs font-bold transition-all shadow-sm flex-shrink-0">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frame Footer Label Tool -->
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="signature" class="w-4 h-4 text-rose-500"></i> Frame Label
+                        </h3>
+                        <div class="space-y-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/50">
+                            <input id="input-footer-text" type="text" placeholder="NightBooth" value="NightBooth" class="w-full text-xs px-2.5 py-2 rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-violet-500 font-medium">
+                            <p class="text-[10px] text-slate-400">Customizes the label text at the bottom of the frame.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Done/Export Action Button -->
+                <button id="btn-save-print" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-lg rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                    <i data-lucide="check" class="w-6 h-6"></i> Complete & Save!
+                </button>
+            </div>
+        </section>
+        
+        <!-- ADMIN DASHBOARD MODAL/PANEL -->
+        <section id="screen-admin" class="w-full max-w-5xl bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 hidden flex flex-col gap-6 animate-fade-in">
+            
+            <!-- Admin Header -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-200">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-red-500"></i> Admin Panel & Photo Database
+                    </h2>
+                    <p class="text-xs text-slate-400">Manage all photo captures stored locally in IndexedDB</p>
+                </div>
+                <!-- Admin Close & Actions -->
+                <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                    <button id="btn-admin-download-all" class="text-xs py-2 px-4 bg-violet-600 hover:bg-violet-700 text-white font-semibold rounded-xl flex items-center gap-1.5 shadow-sm transition-colors">
+                        <i data-lucide="download-cloud" class="w-4 h-4"></i> Download All (ZIP)
+                    </button>
+                    <button id="btn-admin-clear-db" class="text-xs py-2 px-4 bg-rose-500 hover:bg-rose-600 text-white font-semibold rounded-xl flex items-center gap-1.5 shadow-sm transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i> Clear All
+                    </button>
+                    <button id="btn-admin-close" class="text-xs py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl flex items-center gap-1.5 transition-colors border border-slate-200">
+                        <i data-lucide="x" class="w-4 h-4"></i> Close Panel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
+                    <span class="text-xs font-semibold text-slate-400 block mb-1">Total Captures</span>
+                    <span class="text-2xl font-fun font-bold text-slate-800" id="admin-stat-total">0</span>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
+                    <span class="text-xs font-semibold text-slate-400 block mb-1">4-Cut Strips</span>
+                    <span class="text-2xl font-fun font-bold text-slate-800" id="admin-stat-4cut">0</span>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
+                    <span class="text-xs font-semibold text-slate-400 block mb-1">1:1 Squares</span>
+                    <span class="text-2xl font-fun font-bold text-slate-800" id="admin-stat-11">0</span>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
+                    <span class="text-xs font-semibold text-slate-400 block mb-1">4:3 Portraits</span>
+                    <span class="text-2xl font-fun font-bold text-slate-800" id="admin-stat-43">0</span>
+                </div>
+            </div>
+
+            <!-- Gallery Grid View -->
+            <div class="flex-grow min-h-[350px] max-h-[500px] overflow-y-auto bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
+                <div id="admin-gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Captures loaded programmatically -->
+                    <div class="col-span-full py-16 flex flex-col items-center justify-center text-slate-400 gap-2">
+                        <i data-lucide="image-off" class="w-12 h-12 stroke-[1.5]"></i>
+                        <span class="text-sm font-semibold">No pictures taken yet!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Password Modal -->
+    <div id="admin-auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 shadow-2xl border border-white/50 w-full max-w-sm flex flex-col gap-4 animate-scale-up">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Admin Authentication</h3>
+                <p class="text-xs text-slate-400 mt-1">Enter admin password to access local files</p>
+            </div>
+            <div class="space-y-1">
+                <input type="password" id="admin-password-input" class="w-full bg-slate-50 border border-slate-200 focus:border-red-500 rounded-xl px-4 py-2.5 text-center font-bold text-slate-700 tracking-wider focus:outline-none" placeholder="••••">
+                <span id="admin-auth-error" class="text-[10px] text-rose-500 font-semibold hidden text-center block">Incorrect password! Try again.</span>
+            </div>
+            <div class="flex gap-2">
+                <button id="btn-admin-auth-cancel" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-500 font-semibold rounded-xl text-xs transition-colors">
+                    Cancel
+                </button>
+                <button id="btn-admin-auth-submit" class="flex-1 py-2 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl text-xs transition-colors shadow-md">
+                    Unlock
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 text-center text-xs text-slate-400 glass-panel border-t border-slate-200/50 mt-auto select-none">
+        <p>NightBooth © 2026. Made with ❤️ for your perfect cuts.</p>
+    </footer>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- App Script -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
